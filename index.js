@@ -3,18 +3,18 @@ fetch("https://api.ipify.org/?format=json")
 .then(response => response.json())
 .then(data => {
     const ip = data.ip;
-    fetch(`http://ip-api.com/json/${ip}?fields=status,message,country,city,district,lat,lon,timezone,query`)
+    fetch(`https://ipapi.co/${ip}/json/`)
         .then(response => response.json())
         .then(dataip => {
             // console.log(dataip);
-            const lat = dataip.lat;
-            const lon = dataip.lon;
-            const district = dataip.district;
+            const latitude = dataip.latitude;
+            const longitude = dataip.longitude;
+            const district = dataip.region;
             const city = dataip.city;
-            const country = dataip.country;
-            // console.log(city)
+            const country = dataip.country_name;
+            console.log(city)
 
-            fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,cloud_cover,rain`)
+            fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,cloud_cover,rain`)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
