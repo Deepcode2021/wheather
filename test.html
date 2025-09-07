@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="in" type="text" placeholder="op" value="Nice">
+</body>
+<script>
+    function name(){
+    const val = document.getElementById('in');
+    const pl = val.value;
+    console.log(pl)
+    }
+    const intervalId = setInterval(name, 2000);
+</script>
+</html>
